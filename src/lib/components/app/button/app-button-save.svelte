@@ -5,14 +5,14 @@
   import type { ComponentProps } from "svelte";
 
   type AppButtonSaveProps = {
-    isLoading?: boolean;
+    loading?: boolean;
   } & ComponentProps<typeof Button>;
 
   let { ...props }: AppButtonSaveProps = $props();
 </script>
 
-<Button {...props} disabled={props.isLoading || props.disabled} type="submit" class="px-5.5 h-11 font-light bg-app-700 text-white rounded-none border-0 hover:bg-app-700 hover:cursor-pointer transition-all">
-  {#if props.isLoading}
+<Button {...props} disabled={props.loading || props.disabled} type="submit" class="px-5.5 h-11 font-light bg-app-700 text-white rounded-none border-0 hover:bg-app-700 hover:cursor-pointer transition-all">
+  {#if props.loading}
     <Spinner />
   {:else}
     <Save />

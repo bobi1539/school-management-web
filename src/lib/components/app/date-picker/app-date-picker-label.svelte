@@ -11,13 +11,13 @@
     label: string;
     name: string;
     value?: DateValue;
-    error?: string;
+    errors?: string[];
   };
 
   let { value = $bindable(), ...props }: AppDatePickerLabelProps = $props();
 </script>
 
-<AppFieldLabel label={props.label} error={props.error}>
+<AppFieldLabel label={props.label} errors={props.errors}>
   <Popover.Root>
     <Popover.Trigger id={props.name}>
       {#snippet child({ props: triggerProps })}

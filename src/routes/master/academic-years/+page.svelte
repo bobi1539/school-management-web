@@ -8,12 +8,13 @@
   import { dateTimeUtil } from "#lib/utils/date-time-util.ts";
   import { goto } from "$app/navigation";
   import { CalendarDays } from "@lucide/svelte";
-  import { useAcademicYear, type AcademicYearState } from "./academic-year.svelte.ts";
+  import { useAcademicYearGetAll } from "./academic-year.svelte";
+  import type { AcademicYearGetAllState } from "./types";
 
-  const academicYearState: AcademicYearState = useAcademicYear();
+  const academicYearGetAllState: AcademicYearGetAllState = useAcademicYearGetAll();
 
   $effect(() => {
-    academicYearState.fetchAcademicYears();
+    academicYearGetAllState.fetchAcademicYears();
   });
 </script>
 
@@ -34,7 +35,7 @@
         </Table.Row>
       </Table.Header>
       <Table.Body class="text-gray-700 font-light">
-        {#if academicYearState.loading}
+        {#if academicYearGetAllState.loading}
           <Table.Row>
             <Table.Cell colspan={5} class="h-32">
               <div class="flex items-center justify-center">
@@ -42,17 +43,17 @@
               </div>
             </Table.Cell>
           </Table.Row>
-        {:else if academicYearState.academicYears.length === 0}
+        {:else if academicYearGetAllState.academicYears.length === 0}
           <Table.Row>
             <Table.Cell colspan={5} class="h-32">
               <div class="flex justify-center items-center gap-2">
                 <CalendarDays class="size-6" />
-            <p>Belum ada data tahun ajaran.</p>
+                <p>Belum ada data tahun ajaran.</p>
               </div>
             </Table.Cell>
           </Table.Row>
         {:else}
-          {#each academicYearState.academicYears as academicYear (academicYear.id)}
+          {#each academicYearGetAllState.academicYears as academicYear (academicYear.id)}
             <Table.Row class="border-none hover:bg-gray-100">
               <Table.Cell class="px-5 py-3.5">{academicYear.name}</Table.Cell>
               <Table.Cell class="px-5 py-3.5">{dateTimeUtil.formatDateLongStyle(academicYear.startDate)}</Table.Cell>

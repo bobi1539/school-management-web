@@ -17,11 +17,11 @@
 
 <Sidebar.Provider>
   <AppSidebar />
-  <main class="w-full bg-white">
-    <div class="h-20 border-b border-gray-300 sticky top-0 z-50 bg-white flex items-center px-5">
-      <Sidebar.Trigger class="p-5 rounded-none border border-gray-300 hover:cursor-pointer hover:rounded-none hover:bg-gray-100" />
+  <main class="w-full bg-primary-50">
+    <div class="h-20 border-b border-primary-100 sticky top-0 z-50 bg-white flex items-center px-10">
+      <Sidebar.Trigger class="p-5 rounded-full border border-primary-100 hover:cursor-pointer hover:rounded-full hover:bg-gray-100" />
     </div>
-    <div class="px-5 pt-5 pb-20 flex justify-center">
+    <div class="px-10 pt-10 pb-20">
       {@render children?.()}
     </div>
   </main>

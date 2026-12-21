@@ -8,7 +8,7 @@
   let { ...props }: AppButtonAddProps = $props();
 </script>
 
-<Button {...props} class="px-5.5 h-11 font-light bg-app-700 text-white rounded-none border-0 hover:bg-app-700 hover:cursor-pointer transition-all">
+<Button {...props} class="px-5.5 h-11 bg-primary-600 text-white rounded-lg border-none hover:bg-primary-700 hover:cursor-pointer transition-all">
   <Plus />
   <span>Tambah</span>
 </Button>

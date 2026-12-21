@@ -124,6 +124,13 @@
   --color-app-700: var(--color-purple-700);
   --color-app-800: var(--color-purple-800);
   --color-app-900: var(--color-purple-900);
+  --color-primary-50: #FAF5FF;
+  --color-primary-100: #EDE9FE;
+  --color-primary-300: #C4B5FD;
+  --color-primary-400: #A78BFA;
+  --color-primary-600: #7C3AED;
+  --color-primary-700: #6D28D9;
+  --color-primary-900: #4C1D95;
 }
 
 @layer base {
